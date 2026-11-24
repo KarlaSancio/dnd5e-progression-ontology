@@ -1,0 +1,130 @@
+/// Ontologia de Referência da Progressão de Personagens em Dungeons & Dragons 5e (D&D 5e).
+/// Cobre acúmulo de XP, aquisição de níveis, atributos, espécies, multiclasse, escolha de subclasses, características e aprendizado de magias.
+ontology dnd5e_progression
+
+/// Entidade central representando o personagem do jogador com seus atributos básicos.
+kind Personagem {
+    nome: string
+    xpTotal: number
+    forca: number
+    destreza: number
+    constituicao: number
+    inteligencia: number
+    sabedoria: number
+    carisma: number
+}
+
+/// Espécie ou Raça do personagem (ex: Elfo, Anão, Humano, Draconato).
+kind Especie {
+    nomeEspecie: string
+}
+
+/// Relação formal rígida que vincula o personagem à sua espécie de origem.
+relation Personagem [0..*] -- eDaEspecie -- [1] (const) Especie
+
+/// Classe de personagem disponível no sistema (ex: Guerreiro, Mago, Clérigo).
+kind Classe {
+    nomeClasse: string
+    dadoVida: string
+}
+
+/// Especialização de uma classe escolhida em um nível determinado (ex: Campeão, Escola de Evocação).
+kind Subclasse {
+    nomeSubclasse: string
+}
+
+/// Associação formal que vincula uma subclasse à sua classe de origem.
+relation Subclasse [0..*] -- pertenceA -- [1] (const) Classe
+
+/// Habilidade ou característica concedida por classe, subclasse ou espécie (ex: "Ataque Extra", "Visão no Escuro").
+kind Caracteristica {
+    nomeCaracteristica: string
+    descricao: string
+}
+
+/// Magia pertencente ao sistema de regras (ex: "Bola de Fogo", "Míssil Mágico").
+kind Magia {
+    nomeMagia: string
+    nivelMagia: number
+    escola: string
+}
+
+/// Relator que estabelece a alocação de níveis de um personagem em uma classe específica (permite multiclasse).
+relator VinculoClasse {
+    nivelNaClasse: number
+
+    @mediation [1..*] -- [1] (const) Personagem
+    @mediation [1..*] -- [1] (const) Classe
+}
+
+/// Relação material derivada que indica as classes em que o personagem possui níveis acumulados.
+@material relation Personagem [1..*] -- temNivelEm -- [1..*] Classe derivedFrom VinculoClasse
+
+/// Relator que formaliza a opção do personagem por uma subclasse em determinado nível.
+relator EscolhaSubclasse {
+    nivelNaEscolha: number
+
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Subclasse
+}
+
+/// Relação material derivada que expressa a subclasse adotada pelo personagem.
+@material relation Personagem [0..*] -- escolheuSubclasse -- [0..*] Subclasse derivedFrom EscolhaSubclasse
+
+/// Regra do sistema que define a concessão de uma característica por classe a partir de certo nível.
+relator RegraConcessaoCaracteristica {
+    nivelRequerido: number
+
+    @mediation [0..*] -- [1] (const) Classe
+    @mediation [1..*] -- [1] (const) Caracteristica
+}
+
+/// Regra do sistema que define a concessão de uma característica por subclasse a partir de certo nível.
+relator RegraConcessaoCaracteristicaSubclasse {
+    nivelRequerido: number
+
+    @mediation [0..*] -- [1] (const) Subclasse
+    @mediation [1..*] -- [1] (const) Caracteristica
+}
+
+/// Regra do sistema que define a concessão de uma característica por espécie (inata ou por nível).
+relator RegraConcessaoCaracteristicaEspecie {
+    nivelRequerido: number
+
+    @mediation [0..*] -- [1] (const) Especie
+    @mediation [1..*] -- [1] (const) Caracteristica
+}
+
+/// Relator que formaliza a posse efetiva de uma característica por um personagem específico.
+relator AquisicaoCaracteristica {
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Caracteristica
+}
+
+/// Relator que formaliza o aprendizado de uma magia específica por um personagem.
+relator AprendizadoMagia {
+    nivelAprendizado: number
+
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Magia
+}
+
+/// Evento genérico de ganho de experiência durante a campanha.
+event EventoProgresso {
+    xpGanha: number
+    dataEvento: string
+}
+
+/// Evento de transição em que o personagem efetivamente sobe de nível.
+subkind EventoSubidaNivel specializes EventoProgresso {
+    novoNivelAlcancado: number
+}
+
+/// Relação de participação entre o personagem e a subida de nível.
+@participation relation Personagem [1] (const) -- vivenciou -- [0..*] (addOnly) EventoSubidaNivel
+
+/// Relação causal/origem entre o evento de subida de nível e a aquisição de características.
+relation EventoSubidaNivel [1] -- gerouAquisicao -- [0..*] AquisicaoCaracteristica
+
+/// Relação causal/origem entre o evento de subida de nível e o aprendizado de novas magias.
+relation EventoSubidaNivel [1] -- gerouAprendizado -- [0..*] AprendizadoMagia
