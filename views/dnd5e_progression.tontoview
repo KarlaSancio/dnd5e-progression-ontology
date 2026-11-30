@@ -51,36 +51,36 @@
       "y": 641
     },
     "dnd5e_progression::Caracteristica": {
-      "x": 1344,
-      "y": 1336
+      "x": 1655,
+      "y": 1363
     },
     "dnd5e_progression::Magia": {
       "x": 2009,
       "y": 619
     },
     "dnd5e_progression::VinculoClasse": {
-      "x": 1568,
-      "y": 616
+      "x": 1533,
+      "y": 636
     },
     "dnd5e_progression::EscolhaSubclasse": {
-      "x": 2072,
-      "y": 400
+      "x": 2053,
+      "y": 388
     },
     "dnd5e_progression::RegraConcessaoCaracteristica": {
       "x": 1613,
       "y": 1124
     },
     "dnd5e_progression::AquisicaoCaracteristica": {
-      "x": 1248,
-      "y": 968
+      "x": 1107,
+      "y": 905
     },
     "dnd5e_progression::AprendizadoMagia": {
       "x": 1809,
       "y": 388
     },
     "dnd5e_progression::EventoProgresso": {
-      "x": 32,
-      "y": 296
+      "x": 40,
+      "y": 380
     },
     "dnd5e_progression::EventoSubidaNivel": {
       "x": 12,
@@ -91,24 +91,24 @@
       "y": 388
     },
     "dnd5e_progression::RegraConcessaoCaracteristicaSubclasse": {
-      "x": 1992,
-      "y": 896
+      "x": 1988,
+      "y": 892
     },
     "dnd5e_progression::RegraConcessaoCaracteristicaEspecie": {
-      "x": 2256,
-      "y": 1224
+      "x": 2305,
+      "y": 1124
     },
     "dnd5e_progression::Talento": {
       "x": 1065,
       "y": 1612
     },
     "dnd5e_progression::Recurso": {
-      "x": 320,
-      "y": 608
+      "x": 342,
+      "y": 619
     },
     "dnd5e_progression::Proficiencia": {
-      "x": 968,
-      "y": 624
+      "x": 1000,
+      "y": 619
     },
     "dnd5e_progression::Equipamento": {
       "x": 1292,
@@ -119,24 +119,24 @@
       "y": 388
     },
     "dnd5e_progression::EscolhaDeProgressao": {
-      "x": 824,
-      "y": 1368
+      "x": 1056,
+      "y": 1363
     },
     "dnd5e_progression::RecursoDoPersonagem": {
-      "x": 296,
-      "y": 344
+      "x": 342,
+      "y": 388
     },
     "dnd5e_progression::ProficienciaAdquirida": {
       "x": 876,
       "y": 388
     },
     "dnd5e_progression::PosseEquipamento": {
-      "x": 1320,
-      "y": 376
+      "x": 1300,
+      "y": 380
     },
     "dnd5e_progression::Descanso": {
-      "x": 608,
-      "y": 456
+      "x": 593,
+      "y": 391
     },
     "dnd5e_progression::DescansoCurto": {
       "x": 594,

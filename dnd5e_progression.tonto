@@ -6,6 +6,7 @@ ontology dnd5e_progression
 kind Personagem {
     nome: string
     xpTotal: number
+    nivelAtual: number
     forca: number
     destreza: number
     constituicao: number
@@ -43,22 +44,8 @@ kind Caracteristica {
 }
 
 /// Talento escolhido pelo personagem em determinados marcos de progressão.
-role Talento specializes Caracteristica {
+subkind Talento specializes Caracteristica {
     numeroTalentosAplicaveis: number
-}
-
-/// Magia pertencente ao sistema de regras (ex: Bola de Fogo, Míssil Mágico).
-kind Magia {
-    nomeMagia: string
-    nivelMagia: number
-    escola: string
-}
-
-/// Grau do personagem na progressão geral do jogo.
-kind Nivel {
-    numeroNivel: number
-    xpNecessario: number
-    bonusProficiencia: number
 }
 
 /// Quantidade utilizável que varia durante a campanha, como pontos de vida, dados de vida, slots de magia, Ki ou Fúria.
@@ -80,6 +67,13 @@ kind Equipamento {
     peso: number
 }
 
+/// Magia pertencente ao sistema de regras (ex: Bola de Fogo, Míssil Mágico).
+kind Magia {
+    nomeMagia: string
+    nivelMagia: number
+    escola: string
+}
+
 /// Relator que estabelece a alocação de níveis de um personagem em uma classe específica.
 relator VinculoClasse {
     nivelNaClasse: number
@@ -90,17 +84,6 @@ relator VinculoClasse {
 
 /// Relação material derivada que indica as classes em que o personagem possui níveis acumulados.
 @material relation Personagem [1..*] -- temNivelEm -- [1..*] Classe derivedFrom VinculoClasse
-
-/// Relator que formaliza o nível geral atingido pelo personagem.
-relator AlcanceDeNivel {
-    xpNoAlcance: number
-
-    @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Nivel
-}
-
-/// Relação material derivada que expressa o nível geral atual do personagem.
-@material relation Personagem [1..*] -- atingiuNivel -- [1..*] Nivel derivedFrom AlcanceDeNivel
 
 /// Relator que formaliza a opção do personagem por uma subclasse em determinado nível.
 relator EscolhaSubclasse {
