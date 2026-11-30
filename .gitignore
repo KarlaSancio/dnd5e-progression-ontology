@@ -2,3 +2,9 @@
 *.log
 .DS_Store
 out/
+# Instruções locais de agentes
+AGENTS.md
+CLAUDE.md
+.claude/
+.codex/
+.mcp.json

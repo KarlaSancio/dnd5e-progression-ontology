@@ -1,5 +1,5 @@
 /// Ontologia de Referência da Progressão de Personagens em Dungeons & Dragons 5e (D&D 5e).
-/// Cobre acúmulo de XP, aquisição de níveis, atributos, espécies, multiclasse, escolha de subclasses, características e aprendizado de magias.
+/// Cobre acumulo de XP, aquisição de níveis, atributos, especies, multiclasse, escolhas de subclasses, características, talentos, recursos, equipamentos, descansos e aprendizado de magias.
 ontology dnd5e_progression
 
 /// Entidade central representando o personagem do jogador com seus atributos básicos.
@@ -14,7 +14,7 @@ kind Personagem {
     carisma: number
 }
 
-/// Espécie ou Raça do personagem (ex: Elfo, Anão, Humano, Draconato).
+/// Espécie ou raça do personagem (ex: Elfo, Anão, Humano, Draconato).
 kind Especie {
     nomeEspecie: string
 }
@@ -36,20 +36,51 @@ kind Subclasse {
 /// Associação formal que vincula uma subclasse à sua classe de origem.
 relation Subclasse [0..*] -- pertenceA -- [1] (const) Classe
 
-/// Habilidade ou característica concedida por classe, subclasse ou espécie (ex: "Ataque Extra", "Visão no Escuro").
+/// Habilidade ou característica concedida por classe, subclasse ou espécie.
 kind Caracteristica {
     nomeCaracteristica: string
     descricao: string
 }
 
-/// Magia pertencente ao sistema de regras (ex: "Bola de Fogo", "Míssil Mágico").
+/// Talento escolhido pelo personagem em determinados marcos de progressão.
+role Talento specializes Caracteristica {
+    numeroTalentosAplicaveis: number
+}
+
+/// Magia pertencente ao sistema de regras (ex: Bola de Fogo, Míssil Mágico).
 kind Magia {
     nomeMagia: string
     nivelMagia: number
     escola: string
 }
 
-/// Relator que estabelece a alocação de níveis de um personagem em uma classe específica (permite multiclasse).
+/// Grau do personagem na progressão geral do jogo.
+kind Nivel {
+    numeroNivel: number
+    xpNecessario: number
+    bonusProficiencia: number
+}
+
+/// Quantidade utilizável que varia durante a campanha, como pontos de vida, dados de vida, slots de magia, Ki ou Fúria.
+kind Recurso {
+    nomeRecurso: string
+    quantidadeMaxima: number
+}
+
+/// Posição ou habilidade em que o personagem foi treinado.
+kind Proficiencia {
+    nomeProficiencia: string
+    tipoProficiencia: string
+}
+
+/// Objeto que pode ser equipado ou usado pelo personagem.
+kind Equipamento {
+    nomeEquipamento: string
+    tipoEquipamento: string
+    peso: number
+}
+
+/// Relator que estabelece a alocação de níveis de um personagem em uma classe específica.
 relator VinculoClasse {
     nivelNaClasse: number
 
@@ -59,6 +90,17 @@ relator VinculoClasse {
 
 /// Relação material derivada que indica as classes em que o personagem possui níveis acumulados.
 @material relation Personagem [1..*] -- temNivelEm -- [1..*] Classe derivedFrom VinculoClasse
+
+/// Relator que formaliza o nível geral atingido pelo personagem.
+relator AlcanceDeNivel {
+    xpNoAlcance: number
+
+    @mediation [1..*] -- [1] (const) Personagem
+    @mediation [1..*] -- [1] (const) Nivel
+}
+
+/// Relação material derivada que expressa o nível geral atual do personagem.
+@material relation Personagem [1..*] -- atingiuNivel -- [1..*] Nivel derivedFrom AlcanceDeNivel
 
 /// Relator que formaliza a opção do personagem por uma subclasse em determinado nível.
 relator EscolhaSubclasse {
@@ -70,6 +112,18 @@ relator EscolhaSubclasse {
 
 /// Relação material derivada que expressa a subclasse adotada pelo personagem.
 @material relation Personagem [0..*] -- escolheuSubclasse -- [0..*] Subclasse derivedFrom EscolhaSubclasse
+
+/// Registro de uma decisão tomada pelo personagem durante sua progressão.
+relator EscolhaDeProgressao {
+    nivelEscolhido: number
+    descricaoEscolha: string
+
+    @mediation [1..*] -- [1] (const) Personagem
+    @mediation [1..*] -- [1] (const) Talento
+}
+
+/// Relação material derivada que indica talentos adquiridos por meio de uma escolha de progressão.
+@material relation Personagem [1..*] -- escolheuTalento -- [1..*] Talento derivedFrom EscolhaDeProgressao
 
 /// Regra do sistema que define a concessão de uma característica por classe a partir de certo nível.
 relator RegraConcessaoCaracteristica {
@@ -87,7 +141,7 @@ relator RegraConcessaoCaracteristicaSubclasse {
     @mediation [1..*] -- [1] (const) Caracteristica
 }
 
-/// Regra do sistema que define a concessão de uma característica por espécie (inata ou por nível).
+/// Regra do sistema que define a concessão de uma característica por espécie.
 relator RegraConcessaoCaracteristicaEspecie {
     nivelRequerido: number
 
@@ -95,13 +149,13 @@ relator RegraConcessaoCaracteristicaEspecie {
     @mediation [1..*] -- [1] (const) Caracteristica
 }
 
-/// Relator que formaliza a posse efetiva de uma característica por um personagem específico.
+/// Relator que formaliza a posse efetiva de uma característica pelo personagem.
 relator AquisicaoCaracteristica {
     @mediation [0..*] -- [1] (const) Personagem
     @mediation [0..*] -- [1] (const) Caracteristica
 }
 
-/// Relator que formaliza o aprendizado de uma magia específica por um personagem.
+/// Relator que formaliza o aprendizado de uma magia pelo personagem.
 relator AprendizadoMagia {
     nivelAprendizado: number
 
@@ -109,22 +163,62 @@ relator AprendizadoMagia {
     @mediation [0..*] -- [1] (const) Magia
 }
 
+/// Estado atual de um recurso utilizável do personagem.
+relator RecursoDoPersonagem {
+    quantidadeAtual: number
+
+    @mediation [1..*] -- [1] (const) Personagem
+    @mediation [1..*] -- [1] (const) Recurso
+}
+
+/// Relação material derivada que indica os recursos disponíveis ao personagem.
+@material relation Personagem [1..*] -- possuiRecurso -- [1..*] Recurso derivedFrom RecursoDoPersonagem
+
+/// Relator que formaliza uma proficiência adquirida pelo personagem.
+relator ProficienciaAdquirida {
+    origem: string
+
+    @mediation [1..*] -- [1] (const) Personagem
+    @mediation [1..*] -- [1] (const) Proficiencia
+}
+
+/// Relação material derivada que indica as proficiências do personagem.
+@material relation Personagem [1..*] -- possuiProficiencia -- [1..*] Proficiencia derivedFrom ProficienciaAdquirida
+
+/// Relator que formaliza a posse de um equipamento pelo personagem.
+relator PosseEquipamento {
+    quantidade: number
+    equipado: boolean
+
+    @mediation [1..*] -- [1] (const) Personagem
+    @mediation [1..*] -- [1] (const) Equipamento
+}
+
+/// Relação material derivada que indica os equipamentos possuídos pelo personagem.
+@material relation Personagem [1..*] -- possuiEquipamento -- [1..*] Equipamento derivedFrom PosseEquipamento
+
 /// Evento genérico de ganho de experiência durante a campanha.
 event EventoProgresso {
-    xpGanha: number
-    dataEvento: string
+    xpGanha: const number
+    dataEvento: const string
 }
 
 /// Evento de transição em que o personagem efetivamente sobe de nível.
 subkind EventoSubidaNivel specializes EventoProgresso {
-    novoNivelAlcancado: number
+    novoNivelAlcancado: const number
 }
 
-/// Relação de participação entre o personagem e a subida de nível.
-@participation relation Personagem [1] (const) -- vivenciou -- [0..*] (addOnly) EventoSubidaNivel
+/// Evento de descanso realizado pelo personagem.
+event Descanso {
+    duracaoHoras: const number
+}
 
-/// Relação causal/origem entre o evento de subida de nível e a aquisição de características.
-relation EventoSubidaNivel [1] -- gerouAquisicao -- [0..*] AquisicaoCaracteristica
+/// Subtipos de descanso reconhecidos pelas regras de D&D 5e.
+subkind DescansoCurto specializes Descanso
+subkind DescansoLongo specializes Descanso
 
-/// Relação causal/origem entre o evento de subida de nível e o aprendizado de novas magias.
-relation EventoSubidaNivel [1] -- gerouAprendizado -- [0..*] AprendizadoMagia
+/// Participação do personagem em um evento de progresso.
+@participation relation Personagem (const) [1] -- vivenciou -- [0..*] (addOnly) EventoProgresso
+
+/// Participação do personagem em uma ocorrência de descanso.
+@participation relation Personagem (const) [1] -- realizouDescanso -- [0..*] (addOnly) Descanso

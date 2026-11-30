@@ -35,56 +35,116 @@
   },
   "nodes": {
     "dnd5e_progression::Nivel": {
-      "x": 0,
-      "y": 0
+      "x": 1761,
+      "y": 619
     },
     "dnd5e_progression::Personagem": {
-      "x": 148,
+      "x": 1132,
       "y": 12
     },
     "dnd5e_progression::Classe": {
-      "x": 195,
-      "y": 701
+      "x": 1658,
+      "y": 884
     },
     "dnd5e_progression::Subclasse": {
-      "x": 216,
-      "y": 480
+      "x": 2220,
+      "y": 641
     },
     "dnd5e_progression::Caracteristica": {
-      "x": 457,
-      "y": 701
+      "x": 1344,
+      "y": 1336
     },
     "dnd5e_progression::Magia": {
-      "x": 745,
-      "y": 701
+      "x": 2009,
+      "y": 619
     },
     "dnd5e_progression::VinculoClasse": {
-      "x": 12,
-      "y": 480
+      "x": 1568,
+      "y": 616
     },
     "dnd5e_progression::EscolhaSubclasse": {
-      "x": 117,
-      "y": 258
+      "x": 2072,
+      "y": 400
     },
     "dnd5e_progression::RegraConcessaoCaracteristica": {
-      "x": 340,
-      "y": 258
+      "x": 1613,
+      "y": 1124
     },
     "dnd5e_progression::AquisicaoCaracteristica": {
-      "x": 477,
-      "y": 488
+      "x": 1248,
+      "y": 968
     },
     "dnd5e_progression::AprendizadoMagia": {
-      "x": 736,
-      "y": 480
+      "x": 1809,
+      "y": 388
     },
     "dnd5e_progression::EventoProgresso": {
-      "x": 692,
-      "y": 12
+      "x": 32,
+      "y": 296
     },
     "dnd5e_progression::EventoSubidaNivel": {
-      "x": 656,
-      "y": 258
+      "x": 12,
+      "y": 619
+    },
+    "dnd5e_progression::Especie": {
+      "x": 2373,
+      "y": 388
+    },
+    "dnd5e_progression::RegraConcessaoCaracteristicaSubclasse": {
+      "x": 1992,
+      "y": 896
+    },
+    "dnd5e_progression::RegraConcessaoCaracteristicaEspecie": {
+      "x": 2256,
+      "y": 1224
+    },
+    "dnd5e_progression::Talento": {
+      "x": 1065,
+      "y": 1612
+    },
+    "dnd5e_progression::Recurso": {
+      "x": 320,
+      "y": 608
+    },
+    "dnd5e_progression::Proficiencia": {
+      "x": 968,
+      "y": 624
+    },
+    "dnd5e_progression::Equipamento": {
+      "x": 1292,
+      "y": 619
+    },
+    "dnd5e_progression::AlcanceDeNivel": {
+      "x": 1589,
+      "y": 388
+    },
+    "dnd5e_progression::EscolhaDeProgressao": {
+      "x": 824,
+      "y": 1368
+    },
+    "dnd5e_progression::RecursoDoPersonagem": {
+      "x": 296,
+      "y": 344
+    },
+    "dnd5e_progression::ProficienciaAdquirida": {
+      "x": 876,
+      "y": 388
+    },
+    "dnd5e_progression::PosseEquipamento": {
+      "x": 1320,
+      "y": 376
+    },
+    "dnd5e_progression::Descanso": {
+      "x": 608,
+      "y": 456
+    },
+    "dnd5e_progression::DescansoCurto": {
+      "x": 594,
+      "y": 619
+    },
+    "dnd5e_progression::DescansoLongo": {
+      "x": 794,
+      "y": 619
     }
   },
   "edges": {}
