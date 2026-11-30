@@ -61,11 +61,9 @@ kind Proficiencia {
 }
 
 /// Unidade monetária usada no preço dos equipamentos.
-enum Moeda {
-    Cobre,
-    Prata,
-    Eletron,
-    Ouro
+kind Moeda {
+    nomeMoeda: string
+    taxaConversaoParaCobre: number
 }
 
 /// Objeto que pode ser equipado ou usado pelo personagem.
@@ -74,8 +72,10 @@ kind Equipamento {
     tipoEquipamento: string
     peso: number
     preco: number
-    moedaPreco: Moeda
 }
+
+/// Relação formal que indica em qual moeda o equipamento é avaliado.
+relation Equipamento [0..*] -- temPrecoEm -- [1] Moeda
 
 /// Magia pertencente ao sistema de regras (ex: Bola de Fogo, Míssil Mágico).
 kind Magia {
