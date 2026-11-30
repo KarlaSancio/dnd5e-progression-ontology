@@ -60,11 +60,21 @@ kind Proficiencia {
     tipoProficiencia: string
 }
 
+/// Unidade monetária usada no preço dos equipamentos.
+enum Moeda {
+    Cobre,
+    Prata,
+    Eletron,
+    Ouro
+}
+
 /// Objeto que pode ser equipado ou usado pelo personagem.
 kind Equipamento {
     nomeEquipamento: string
     tipoEquipamento: string
     peso: number
+    preco: number
+    moedaPreco: Moeda
 }
 
 /// Magia pertencente ao sistema de regras (ex: Bola de Fogo, Míssil Mágico).
@@ -72,6 +82,11 @@ kind Magia {
     nomeMagia: string
     nivelMagia: number
     escola: string
+    componenteVerbal: boolean
+    componenteSomatico: boolean
+    componenteMaterial: boolean
+    descricaoComponenteMaterial: string
+    ritual: boolean
 }
 
 /// Relator que estabelece a alocação de níveis de um personagem em uma classe específica.
