@@ -94,11 +94,11 @@ relator VinculoClasse {
     nivelNaClasse: number
 
     @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Classe
+    @mediation [0..*] -- [1] (const) Classe
 }
 
 /// Relação material derivada que indica as classes em que o personagem possui níveis acumulados.
-@material relation Personagem [1..*] -- temNivelEm -- [1..*] Classe derivedFrom VinculoClasse
+@material relation Personagem [0..*] -- temNivelEm -- [1..*] Classe derivedFrom VinculoClasse
 
 /// Relator que formaliza a opção do personagem por uma subclasse em determinado nível.
 relator EscolhaSubclasse {
@@ -116,19 +116,19 @@ relator EscolhaDeProgressao {
     nivelEscolhido: number
     descricaoEscolha: string
 
-    @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Talento
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Talento
 }
 
 /// Relação material derivada que indica talentos adquiridos por meio de uma escolha de progressão.
-@material relation Personagem [1..*] -- escolheuTalento -- [1..*] Talento derivedFrom EscolhaDeProgressao
+@material relation Personagem [0..*] -- escolheuTalento -- [0..*] Talento derivedFrom EscolhaDeProgressao
 
 /// Regra do sistema que define a concessão de uma característica por classe a partir de certo nível.
 relator RegraConcessaoCaracteristica {
     nivelRequerido: number
 
     @mediation [0..*] -- [1] (const) Classe
-    @mediation [1..*] -- [1] (const) Caracteristica
+    @mediation [0..*] -- [1] (const) Caracteristica
 }
 
 /// Regra do sistema que define a concessão de uma característica por subclasse a partir de certo nível.
@@ -136,7 +136,7 @@ relator RegraConcessaoCaracteristicaSubclasse {
     nivelRequerido: number
 
     @mediation [0..*] -- [1] (const) Subclasse
-    @mediation [1..*] -- [1] (const) Caracteristica
+    @mediation [0..*] -- [1] (const) Caracteristica
 }
 
 /// Regra do sistema que define a concessão de uma característica por espécie.
@@ -144,7 +144,7 @@ relator RegraConcessaoCaracteristicaEspecie {
     nivelRequerido: number
 
     @mediation [0..*] -- [1] (const) Especie
-    @mediation [1..*] -- [1] (const) Caracteristica
+    @mediation [0..*] -- [1] (const) Caracteristica
 }
 
 /// Relator que formaliza a posse efetiva de uma característica pelo personagem.

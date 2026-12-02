@@ -43,8 +43,8 @@
       "y": 656
     },
     "dnd5e_progression::Classe": {
-      "x": 1192,
-      "y": 840
+      "x": 1152,
+      "y": 880
     },
     "dnd5e_progression::Subclasse": {
       "x": 1552,
@@ -59,8 +59,8 @@
       "y": 576
     },
     "dnd5e_progression::VinculoClasse": {
-      "x": 1192,
-      "y": 728
+      "x": 1216,
+      "y": 720
     },
     "dnd5e_progression::EscolhaSubclasse": {
       "x": 1384,
@@ -120,7 +120,7 @@
     },
     "dnd5e_progression::EscolhaDeProgressao": {
       "x": 376,
-      "y": 848
+      "y": 840
     },
     "dnd5e_progression::RecursoDoPersonagem": {
       "x": 304,
