@@ -5,7 +5,10 @@
     "showExternalReferences": true,
     "showDatatypes": true,
     "showGensets": true,
-    "derivedMaterialMode": "both"
+    "derivedMaterialMode": "both",
+    "includedPackages": [
+      "modulo1_agencia"
+    ]
   },
   "display": {
     "taxonomyOnly": false,

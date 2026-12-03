@@ -1,29 +1,65 @@
 ontology modulo3_inventario
 
-kind Personagem { nome: string }
+kind Personagem {
+    nome: string
+    xpTotal: number
+    nivelAtual: number
+    forca: number
+    destreza: number
+    constituicao: number
+    inteligencia: number
+    sabedoria: number
+    carisma: number
+}
 
-kind Recurso { nomeRecurso: string quantidadeMaxima: number }
-kind Proficiencia { nomeProficiencia: string tipoProficiencia: string }
-kind Moeda { nomeMoeda: string taxaConversaoParaCobre: number }
-kind Equipamento { nomeEquipamento: string tipoEquipamento: string peso: number preco: number }
+kind Recurso {
+    nomeRecurso: string
+    quantidadeMaxima: number
+}
+
+kind Proficiencia {
+    nomeProficiencia: string
+    tipoProficiencia: string
+}
+
+kind Moeda {
+    nomeMoeda: string
+    taxaConversaoParaCobre: number
+}
+
+kind Equipamento {
+    nomeEquipamento: string
+    tipoEquipamento: string
+    peso: number
+    preco: number
+}
 
 relation Equipamento [0..*] -- temPrecoEm -- [1] Moeda
 
 relator RecursoDoPersonagem {
     quantidadeAtual: number
+
     @mediation [1..*] -- [1] (const) Personagem
     @mediation [1..*] -- [1] (const) Recurso
 }
 
+@material relation Personagem [1..*] -- possuiRecurso -- [1..*] Recurso derivedFrom RecursoDoPersonagem
+
 relator ProficienciaAdquirida {
     origem: string
+
     @mediation [1..*] -- [1] (const) Personagem
     @mediation [1..*] -- [1] (const) Proficiencia
 }
 
+@material relation Personagem [1..*] -- possuiProficiencia -- [1..*] Proficiencia derivedFrom ProficienciaAdquirida
+
 relator PosseEquipamento {
     quantidade: number
     equipado: boolean
+
     @mediation [1..*] -- [1] (const) Personagem
     @mediation [1..*] -- [1] (const) Equipamento
 }
+
+@material relation Personagem [1..*] -- possuiEquipamento -- [1..*] Equipamento derivedFrom PosseEquipamento

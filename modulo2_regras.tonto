@@ -1,0 +1,89 @@
+ontology modulo2_regras
+
+kind Personagem {
+    nome: string
+    xpTotal: number
+    nivelAtual: number
+    forca: number
+    destreza: number
+    constituicao: number
+    inteligencia: number
+    sabedoria: number
+    carisma: number
+}
+
+kind Classe {
+    nomeClasse: string
+    dadoVida: string
+}
+
+kind Subclasse {
+    nomeSubclasse: string
+}
+
+kind Especie {
+    nomeEspecie: string
+}
+
+kind Caracteristica {
+    nomeCaracteristica: string
+    descricao: string
+}
+
+subkind Talento specializes Caracteristica {
+    numeroTalentosAplicaveis: number
+}
+
+kind Magia {
+    nomeMagia: string
+    nivelMagia: number
+    escola: string
+    componenteVerbal: boolean
+    componenteSomatico: boolean
+    componenteMaterial: boolean
+    descricaoComponenteMaterial: string
+    ritual: boolean
+}
+
+relator RegraConcessaoCaracteristica {
+    nivelRequerido: number
+
+    @mediation [0..*] -- [1] (const) Classe
+    @mediation [1..*] -- [1] (const) Caracteristica
+}
+
+relator RegraConcessaoCaracteristicaSubclasse {
+    nivelRequerido: number
+
+    @mediation [0..*] -- [1] (const) Subclasse
+    @mediation [1..*] -- [1] (const) Caracteristica
+}
+
+relator RegraConcessaoCaracteristicaEspecie {
+    nivelRequerido: number
+
+    @mediation [0..*] -- [1] (const) Especie
+    @mediation [1..*] -- [1] (const) Caracteristica
+}
+
+relator AquisicaoCaracteristica {
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Caracteristica
+}
+
+relator AprendizadoMagia {
+    nivelAprendizado: number
+
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Magia
+}
+
+relator EscolhaDeProgressao {
+    nivelEscolhido: number
+    descricaoEscolha: string
+
+    @mediation [1..*] -- [1] (const) Personagem
+    @mediation [1..*] -- [1] (const) Talento
+}
+
+@material relation Personagem [1..*] -- escolheuTalento -- [1..*] Talento derivedFrom EscolhaDeProgressao

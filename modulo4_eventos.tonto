@@ -1,0 +1,32 @@
+ontology modulo4_eventos
+
+kind Personagem {
+    nome: string
+    xpTotal: number
+    nivelAtual: number
+    forca: number
+    destreza: number
+    constituicao: number
+    inteligencia: number
+    sabedoria: number
+    carisma: number
+}
+
+event EventoProgresso {
+    xpGanha: const number
+    dataEvento: const string
+}
+
+subkind EventoSubidaNivel specializes EventoProgresso {
+    novoNivelAlcancado: const number
+}
+
+event Descanso {
+    duracaoHoras: const number
+}
+
+subkind DescansoCurto specializes Descanso
+subkind DescansoLongo specializes Descanso
+
+@participation relation Personagem (const) [1] -- vivenciou -- [0..*] (addOnly) EventoProgresso
+@participation relation Personagem (const) [1] -- realizouDescanso -- [0..*] (addOnly) Descanso
