@@ -10,7 +10,7 @@ kind Pessoa {
 /// Papel desempenhado por uma pessoa ao controlar um ou mais personagens no jogo.
 role Jogador specializes Pessoa
 
-/// Papel desempenhado por uma pessoa ao conduzir a campanha e controlar personagens (DMPCs/NPCs).
+/// Papel desempenhado por uma pessoa ao conduzir a campanha e controlar personagens (DMPCs são players controlados pelo mestre, os npcs estão fora do escopo).
 role Mestre specializes Pessoa
 
 /// Entidade central representando o personagem do jogador com seus atributos básicos.
