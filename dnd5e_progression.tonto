@@ -30,7 +30,7 @@ kind Personagem {
 relation Jogador [0..1] -- controla -- [0..*] Personagem
 
 /// Relação que permite ao mestre controlar personagens do mestre (DMPCs/NPCs) na campanha.
-relation Mestre [0..*] -- controlaDMPC -- [0..*] Personagem
+relation Mestre [0..1] -- controlaDMPC -- [0..*] Personagem
 
 /// Espécie ou raça do personagem (ex: Elfo, Anão, Humano, Draconato).
 kind Especie {
