@@ -10,7 +10,7 @@ kind Pessoa {
 /// Papel desempenhado por uma pessoa ao controlar um ou mais personagens no jogo.
 role Jogador specializes Pessoa
 
-/// Papel desempenhado por uma pessoa ao conduzir a campanha e arbitrar os eventos do jogo.
+/// Papel desempenhado por uma pessoa ao conduzir a campanha e controlar personagens (DMPCs/NPCs).
 role Mestre specializes Pessoa
 
 /// Entidade central representando o personagem do jogador com seus atributos básicos.
@@ -28,6 +28,9 @@ kind Personagem {
 
 /// Relação que vincula o jogador aos seus personagens no jogo.
 relation Jogador [1] -- controla -- [1..*] Personagem
+
+/// Relação que permite ao mestre controlar personagens do mestre (DMPCs/NPCs) na campanha.
+relation Mestre [0..*] -- controlaDMPC -- [0..*] Personagem
 
 /// Espécie ou raça do personagem (ex: Elfo, Anão, Humano, Draconato).
 kind Especie {
@@ -214,9 +217,6 @@ event EventoProgresso {
     xpGanha: const number
     dataEvento: const string
 }
-
-/// Relação formal que vincula o Mestre ao evento por ele arbitrado.
-@participation relation Pessoa (const) [1] -- arbitra -- [0..*] (addOnly) EventoProgresso
 
 /// Evento de transição em que o personagem efetivamente sobe de nível.
 subkind EventoSubidaNivel specializes EventoProgresso {
