@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both"
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": false,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "modulo4_eventos::Personagem": {
+      "x": 232,
+      "y": 384
+    },
+    "modulo4_eventos::Recurso": {
+      "x": 416,
+      "y": 552
+    },
+    "modulo4_eventos::EventoProgresso": {
+      "x": 16,
+      "y": 384
+    },
+    "modulo4_eventos::EventoSubidaNivel": {
+      "x": 8,
+      "y": 512
+    },
+    "modulo4_eventos::Descanso": {
+      "x": 472,
+      "y": 256
+    },
+    "modulo4_eventos::DescansoCurto": {
+      "x": 536,
+      "y": 400
+    },
+    "modulo4_eventos::DescansoLongo": {
+      "x": 368,
+      "y": 400
+    }
+  },
+  "edges": {}
+}

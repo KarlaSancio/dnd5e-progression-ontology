@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both"
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": false,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "modulo3_inventario::Personagem": {
+      "x": 264,
+      "y": 352
+    },
+    "modulo3_inventario::Recurso": {
+      "x": 368,
+      "y": 480
+    },
+    "modulo3_inventario::Proficiencia": {
+      "x": 0,
+      "y": 352
+    },
+    "modulo3_inventario::Moeda": {
+      "x": 520,
+      "y": 456
+    },
+    "modulo3_inventario::Equipamento": {
+      "x": 520,
+      "y": 352
+    },
+    "modulo3_inventario::RecursoDoPersonagem": {
+      "x": 16,
+      "y": 480
+    },
+    "modulo3_inventario::ProficienciaAdquirida": {
+      "x": 88,
+      "y": 216
+    },
+    "modulo3_inventario::PosseEquipamento": {
+      "x": 432,
+      "y": 224
+    }
+  },
+  "edges": {}
+}
