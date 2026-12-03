@@ -205,12 +205,12 @@ relator PosseEquipamento {
     quantidade: number
     equipado: boolean
 
-    @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Equipamento
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Equipamento
 }
 
-/// Relação material derivada que indica os equipamentos possuídos pelo personagem.
-@material relation Personagem [1..*] -- possuiEquipamento -- [1..*] Equipamento derivedFrom PosseEquipamento
+/// Relação material derivada que indica os equipamentos possuídos pelo personagem. (um personagem pode não ter equipamentos, e um equipamento pode existir msm que nenhum personagem o possua)
+@material relation Personagem [0..*] -- possuiEquipamento -- [0..*] Equipamento derivedFrom PosseEquipamento
 
 /// Evento genérico de ganho de experiência durante a campanha.
 event EventoProgresso {
