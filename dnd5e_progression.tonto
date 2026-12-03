@@ -27,7 +27,7 @@ kind Personagem {
 }
 
 /// Relação que vincula o jogador aos seus personagens no jogo.
-relation Jogador [1] -- controla -- [1..*] Personagem
+relation Jogador [1] -- controla -- [0..*] Personagem
 
 /// Relação que permite ao mestre controlar personagens do mestre (DMPCs/NPCs) na campanha.
 relation Mestre [0..*] -- controlaDMPC -- [0..*] Personagem

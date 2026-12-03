@@ -35,40 +35,40 @@
   },
   "nodes": {
     "modulo1_agencia::Pessoa": {
-      "x": 188,
-      "y": 12
+      "x": 104,
+      "y": 56
     },
     "modulo1_agencia::Jogador": {
-      "x": 215,
-      "y": 233
+      "x": 232,
+      "y": 192
     },
     "modulo1_agencia::Mestre": {
-      "x": 17,
-      "y": 233
+      "x": 16,
+      "y": 192
     },
     "modulo1_agencia::Personagem": {
-      "x": 124,
-      "y": 428
+      "x": 120,
+      "y": 296
     },
     "modulo1_agencia::Especie": {
-      "x": 12,
-      "y": 682
+      "x": -88,
+      "y": 312
     },
     "modulo1_agencia::Classe": {
-      "x": 72,
-      "y": 1123
+      "x": 8,
+      "y": 632
     },
     "modulo1_agencia::Subclasse": {
-      "x": 271,
-      "y": 901
+      "x": 272,
+      "y": 640
     },
     "modulo1_agencia::VinculoClasse": {
-      "x": 43,
-      "y": 901
+      "x": -96,
+      "y": 456
     },
     "modulo1_agencia::EscolhaSubclasse": {
-      "x": 268,
-      "y": 682
+      "x": 336,
+      "y": 456
     }
   },
   "edges": {}
