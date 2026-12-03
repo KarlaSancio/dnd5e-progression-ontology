@@ -1,0 +1,30 @@
+ontology modulo1_agencia
+
+kind Pessoa { nomePessoa: string }
+role Jogador specializes Pessoa
+role Mestre specializes Pessoa
+
+kind Personagem { nome: string xpTotal: number nivelAtual: number }
+relation Jogador [1] -- controla -- [1..*] Personagem
+relation Mestre [0..*] -- controlaDMPC -- [0..*] Personagem
+
+kind Especie { nomeEspecie: string }
+relation Personagem [0..*] -- eDaEspecie -- [1] (const) Especie
+
+kind Classe { nomeClasse: string dadoVida: string }
+kind Subclasse { nomeSubclasse: string }
+relation Subclasse [0..*] -- pertenceA -- [1] (const) Classe
+
+relator VinculoClasse {
+    nivelNaClasse: number
+    @mediation [1..*] -- [1] (const) Personagem
+    @mediation [1..*] -- [1] (const) Classe
+}
+@material relation Personagem [1..*] -- temNivelEm -- [1..*] Classe derivedFrom VinculoClasse
+
+relator EscolhaSubclasse {
+    nivelNaEscolha: number
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Subclasse
+}
+@material relation Personagem [0..*] -- escolheuSubclasse -- [0..*] Subclasse derivedFrom EscolhaSubclasse
