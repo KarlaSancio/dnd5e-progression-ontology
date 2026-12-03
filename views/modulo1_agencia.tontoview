@@ -16,7 +16,7 @@
     "routing": "straight",
     "fontFamily": "sans",
     "fontSize": "medium",
-    "showAttributes": true,
+    "showAttributes": false,
     "showCardinalities": true,
     "showExactlyOne": false,
     "showRelationNames": true,
@@ -38,6 +38,7 @@
   },
   "nodes": {
     "modulo1_agencia::Pessoa": {
+<<<<<<< HEAD
       "x": 104,
       "y": 56
     },
@@ -72,6 +73,42 @@
     "modulo1_agencia::EscolhaSubclasse": {
       "x": 336,
       "y": 456
+=======
+      "x": 192,
+      "y": 12
+    },
+    "modulo1_agencia::Jogador": {
+      "x": 210,
+      "y": 208
+    },
+    "modulo1_agencia::Mestre": {
+      "x": 12,
+      "y": 208
+    },
+    "modulo1_agencia::Personagem": {
+      "x": 114,
+      "y": 403
+    },
+    "modulo1_agencia::Especie": {
+      "x": 15,
+      "y": 598
+    },
+    "modulo1_agencia::Classe": {
+      "x": 76,
+      "y": 987
+    },
+    "modulo1_agencia::Subclasse": {
+      "x": 256,
+      "y": 791
+    },
+    "modulo1_agencia::VinculoClasse": {
+      "x": 58,
+      "y": 791
+    },
+    "modulo1_agencia::EscolhaSubclasse": {
+      "x": 244,
+      "y": 598
+>>>>>>> f73024c (Minhas alterações locais)
     }
   },
   "edges": {}
