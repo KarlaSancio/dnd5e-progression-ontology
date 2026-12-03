@@ -4,7 +4,10 @@ kind Pessoa {
     nomePessoa: string
 }
 
+/// Papel desempenhado por uma pessoa ao controlar um ou mais personagens no jogo.
 role Jogador specializes Pessoa
+
+/// Papel desempenhado por uma pessoa ao conduzir a campanha e controlar personagens (DMPCs são players controlados pelo mestre, os npcs estão fora do escopo).
 role Mestre specializes Pessoa
 
 kind Personagem {
@@ -19,8 +22,8 @@ kind Personagem {
     carisma: number
 }
 
-relation Jogador [1] -- controla -- [1..*] Personagem
-relation Mestre [0..*] -- controlaDMPC -- [0..*] Personagem
+relation Jogador [0..1] -- controla -- [0..*] Personagem
+relation Mestre [0..1] -- controlaDMPC -- [0..*] Personagem
 
 kind Especie {
     nomeEspecie: string
@@ -43,10 +46,10 @@ relator VinculoClasse {
     nivelNaClasse: number
 
     @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Classe
+    @mediation [0..*] -- [1] (const) Classe
 }
 
-@material relation Personagem [1..*] -- temNivelEm -- [1..*] Classe derivedFrom VinculoClasse
+@material relation Personagem [0..*] -- temNivelEm -- [1..*] Classe derivedFrom VinculoClasse
 
 relator EscolhaSubclasse {
     nivelNaEscolha: number

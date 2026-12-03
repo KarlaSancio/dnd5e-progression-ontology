@@ -5,10 +5,7 @@
     "showExternalReferences": true,
     "showDatatypes": true,
     "showGensets": true,
-    "derivedMaterialMode": "both",
-    "includedPackages": [
-      "modulo1_agencia"
-    ]
+    "derivedMaterialMode": "both"
   },
   "display": {
     "taxonomyOnly": false,
@@ -30,7 +27,7 @@
     "qualifyNames": false
   },
   "layout": {
-    "direction": "DOWN",
+    "direction": "RIGHT",
     "associationDistance": 100,
     "nodeSpacing": 60,
     "rankSpacing": 100,
@@ -38,77 +35,40 @@
   },
   "nodes": {
     "modulo1_agencia::Pessoa": {
-<<<<<<< HEAD
-      "x": 104,
-      "y": 56
+      "x": 12,
+      "y": 137
     },
     "modulo1_agencia::Jogador": {
-      "x": 232,
-      "y": 192
+      "x": 273,
+      "y": 144
     },
     "modulo1_agencia::Mestre": {
-      "x": 16,
-      "y": 192
-    },
-    "modulo1_agencia::Personagem": {
-      "x": 120,
-      "y": 296
-    },
-    "modulo1_agencia::Especie": {
-      "x": -88,
-      "y": 312
-    },
-    "modulo1_agencia::Classe": {
-      "x": 8,
-      "y": 632
-    },
-    "modulo1_agencia::Subclasse": {
-      "x": 272,
-      "y": 640
-    },
-    "modulo1_agencia::VinculoClasse": {
-      "x": -96,
-      "y": 456
-    },
-    "modulo1_agencia::EscolhaSubclasse": {
-      "x": 336,
-      "y": 456
-=======
-      "x": 192,
+      "x": 273,
       "y": 12
     },
-    "modulo1_agencia::Jogador": {
-      "x": 210,
-      "y": 208
-    },
-    "modulo1_agencia::Mestre": {
-      "x": 12,
-      "y": 208
-    },
     "modulo1_agencia::Personagem": {
-      "x": 114,
-      "y": 403
+      "x": 533,
+      "y": 82
     },
     "modulo1_agencia::Especie": {
-      "x": 15,
-      "y": 598
+      "x": 793,
+      "y": 16
     },
     "modulo1_agencia::Classe": {
-      "x": 76,
-      "y": 987
+      "x": 1338,
+      "y": 48
     },
     "modulo1_agencia::Subclasse": {
-      "x": 256,
-      "y": 791
+      "x": 1077,
+      "y": 173
     },
     "modulo1_agencia::VinculoClasse": {
-      "x": 58,
-      "y": 791
+      "x": 1077,
+      "y": 41
     },
     "modulo1_agencia::EscolhaSubclasse": {
-      "x": 244,
-      "y": 598
->>>>>>> f73024c (Minhas alterações locais)
+      "x": 793,
+      "y": 173
     }
   },
   "edges": {}
