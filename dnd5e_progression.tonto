@@ -1,6 +1,17 @@
 /// Ontologia de Referência da Progressão de Personagens em Dungeons & Dragons 5e (D&D 5e).
-/// Cobre acumulo de XP, aquisição de níveis, atributos, especies, multiclasse, escolhas de subclasses, características, talentos, recursos, equipamentos, descansos e aprendizado de magias.
+/// Cobre acúmulo de XP, aquisição de níveis, atributos, espécies, multiclasse, escolhas de subclasses, características, talentos, recursos, equipamentos, descansos, papéis de mesa (Jogador e Mestre) e aprendizado de magias.
 ontology dnd5e_progression
+
+/// Entidade representando uma pessoa real no mundo físico.
+kind Pessoa {
+    nomePessoa: string
+}
+
+/// Papel desempenhado por uma pessoa ao controlar um ou mais personagens no jogo.
+role Jogador specializes Pessoa
+
+/// Papel desempenhado por uma pessoa ao conduzir a campanha e arbitrar os eventos do jogo.
+role Mestre specializes Pessoa
 
 /// Entidade central representando o personagem do jogador com seus atributos básicos.
 kind Personagem {
@@ -14,6 +25,9 @@ kind Personagem {
     sabedoria: number
     carisma: number
 }
+
+/// Relação que vincula o jogador aos seus personagens no jogo.
+relation Jogador [1] -- controla -- [1..*] Personagem
 
 /// Espécie ou raça do personagem (ex: Elfo, Anão, Humano, Draconato).
 kind Especie {
@@ -200,6 +214,9 @@ event EventoProgresso {
     xpGanha: const number
     dataEvento: const string
 }
+
+/// Relação formal que vincula o Mestre ao evento por ele arbitrado.
+@participation relation Pessoa (const) [1] -- arbitra -- [0..*] (addOnly) EventoProgresso
 
 /// Evento de transição em que o personagem efetivamente sobe de nível.
 subkind EventoSubidaNivel specializes EventoProgresso {
