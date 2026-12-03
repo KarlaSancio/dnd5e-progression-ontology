@@ -183,11 +183,11 @@ relator RecursoDoPersonagem {
     quantidadeAtual: number
 
     @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Recurso
+    @mediation [0..*] -- [1] (const) Recurso
 }
 
 /// Relação material derivada que indica os recursos disponíveis ao personagem.
-@material relation Personagem [1..*] -- possuiRecurso -- [1..*] Recurso derivedFrom RecursoDoPersonagem
+@material relation Personagem [0..*] -- possuiRecurso -- [1..*] Recurso derivedFrom RecursoDoPersonagem
 
 /// Relator que formaliza uma proficiência adquirida pelo personagem.
 relator ProficienciaAdquirida {

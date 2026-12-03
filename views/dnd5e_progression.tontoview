@@ -103,8 +103,8 @@
       "y": 968
     },
     "dnd5e_progression::Recurso": {
-      "x": 416,
-      "y": 80
+      "x": 552,
+      "y": 200
     },
     "dnd5e_progression::Proficiencia": {
       "x": 1464,
@@ -123,8 +123,8 @@
       "y": 904
     },
     "dnd5e_progression::RecursoDoPersonagem": {
-      "x": 664,
-      "y": 88
+      "x": 776,
+      "y": 208
     },
     "dnd5e_progression::ProficienciaAdquirida": {
       "x": 1312,
