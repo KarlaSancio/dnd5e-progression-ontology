@@ -48,7 +48,7 @@
     },
     "dnd5e_progression::Subclasse": {
       "x": 1368,
-      "y": 1152
+      "y": 1136
     },
     "dnd5e_progression::Caracteristica": {
       "x": 432,
@@ -63,8 +63,8 @@
       "y": 768
     },
     "dnd5e_progression::EscolhaSubclasse": {
-      "x": 1192,
-      "y": 1056
+      "x": 1168,
+      "y": 1048
     },
     "dnd5e_progression::RegraConcessaoCaracteristica": {
       "x": 912,
@@ -103,12 +103,12 @@
       "y": 968
     },
     "dnd5e_progression::Recurso": {
-      "x": 552,
-      "y": 200
+      "x": 656,
+      "y": 264
     },
     "dnd5e_progression::Proficiencia": {
-      "x": 1464,
-      "y": 352
+      "x": 1560,
+      "y": 552
     },
     "dnd5e_progression::Equipamento": {
       "x": 360,
@@ -123,44 +123,44 @@
       "y": 904
     },
     "dnd5e_progression::RecursoDoPersonagem": {
-      "x": 776,
-      "y": 208
+      "x": 936,
+      "y": 192
     },
     "dnd5e_progression::ProficienciaAdquirida": {
-      "x": 1312,
-      "y": 224
+      "x": 1272,
+      "y": 456
     },
     "dnd5e_progression::PosseEquipamento": {
       "x": 368,
       "y": 216
     },
     "dnd5e_progression::Descanso": {
-      "x": 1640,
-      "y": 456
+      "x": 608,
+      "y": -72
     },
     "dnd5e_progression::DescansoCurto": {
-      "x": 1600,
-      "y": 632
+      "x": 552,
+      "y": 56
     },
     "dnd5e_progression::DescansoLongo": {
-      "x": 1760,
-      "y": 632
+      "x": 728,
+      "y": 56
     },
     "dnd5e_progression::Moeda": {
       "x": 336,
       "y": 520
     },
     "dnd5e_progression::Pessoa": {
-      "x": 1016,
-      "y": 64
+      "x": 1160,
+      "y": 184
     },
     "dnd5e_progression::Jogador": {
-      "x": 1128,
-      "y": 224
+      "x": 1240,
+      "y": 344
     },
     "dnd5e_progression::Mestre": {
-      "x": 960,
-      "y": 224
+      "x": 1104,
+      "y": 344
     }
   },
   "edges": {}

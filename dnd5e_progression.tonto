@@ -27,7 +27,7 @@ kind Personagem {
 }
 
 /// Relação que vincula o jogador aos seus personagens no jogo.
-relation Jogador [1] -- controla -- [0..*] Personagem
+relation Jogador [0..1] -- controla -- [0..*] Personagem
 
 /// Relação que permite ao mestre controlar personagens do mestre (DMPCs/NPCs) na campanha.
 relation Mestre [0..*] -- controlaDMPC -- [0..*] Personagem
@@ -194,11 +194,11 @@ relator ProficienciaAdquirida {
     origem: string
 
     @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Proficiencia
+    @mediation [0..*] -- [1] (const) Proficiencia
 }
 
 /// Relação material derivada que indica as proficiências do personagem.
-@material relation Personagem [1..*] -- possuiProficiencia -- [1..*] Proficiencia derivedFrom ProficienciaAdquirida
+@material relation Personagem [0..*] -- possuiProficiencia -- [1..*] Proficiencia derivedFrom ProficienciaAdquirida
 
 /// Relator que formaliza a posse de um equipamento pelo personagem.
 relator PosseEquipamento {
@@ -231,6 +231,12 @@ event Descanso {
 /// Subtipos de descanso reconhecidos pelas regras de D&D 5e.
 subkind DescansoCurto specializes Descanso
 subkind DescansoLongo specializes Descanso
+
+/// Recursos que o descanso curto restaura.
+relation DescansoCurto [0..*] -- restaura -- [0..*] (const) Recurso
+
+/// Recursos que o descanso longo restaura.
+relation DescansoLongo [0..*] -- restauraCompleto -- [0..*] (const) Recurso
 
 /// Participação do personagem em um evento de progresso.
 @participation relation Personagem (const) [1] -- vivenciou -- [0..*] (addOnly) EventoProgresso
