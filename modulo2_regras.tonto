@@ -49,21 +49,21 @@ relator RegraConcessaoCaracteristica {
     nivelRequerido: number
 
     @mediation [0..*] -- [1] (const) Classe
-    @mediation [1..*] -- [1] (const) Caracteristica
+    @mediation [0..*] -- [1] (const) Caracteristica
 }
 
 relator RegraConcessaoCaracteristicaSubclasse {
     nivelRequerido: number
 
     @mediation [0..*] -- [1] (const) Subclasse
-    @mediation [1..*] -- [1] (const) Caracteristica
+    @mediation [0..*] -- [1] (const) Caracteristica
 }
 
 relator RegraConcessaoCaracteristicaEspecie {
     nivelRequerido: number
 
     @mediation [0..*] -- [1] (const) Especie
-    @mediation [1..*] -- [1] (const) Caracteristica
+    @mediation [0..*] -- [1] (const) Caracteristica
 }
 
 relator AquisicaoCaracteristica {
@@ -82,8 +82,8 @@ relator EscolhaDeProgressao {
     nivelEscolhido: number
     descricaoEscolha: string
 
-    @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Talento
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Talento
 }
 
-@material relation Personagem [1..*] -- escolheuTalento -- [1..*] Talento derivedFrom EscolhaDeProgressao
+@material relation Personagem [0..*] -- escolheuTalento -- [0..*] Talento derivedFrom EscolhaDeProgressao

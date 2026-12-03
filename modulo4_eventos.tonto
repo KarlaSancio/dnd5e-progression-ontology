@@ -12,6 +12,11 @@ kind Personagem {
     carisma: number
 }
 
+kind Recurso {
+    nomeRecurso: string
+    quantidadeMaxima: number
+}
+
 event EventoProgresso {
     xpGanha: const number
     dataEvento: const string
@@ -27,6 +32,12 @@ event Descanso {
 
 subkind DescansoCurto specializes Descanso
 subkind DescansoLongo specializes Descanso
+
+/// Relação que indica os recursos restaurados em descanso curto.
+relation DescansoCurto [0..*] -- restaura -- [0..*] (const) Recurso
+
+/// Relação que indica os recursos totalmente restaurados em descanso longo.
+relation DescansoLongo [0..*] -- restauraCompleto -- [0..*] (const) Recurso
 
 @participation relation Personagem (const) [1] -- vivenciou -- [0..*] (addOnly) EventoProgresso
 @participation relation Personagem (const) [1] -- realizouDescanso -- [0..*] (addOnly) Descanso

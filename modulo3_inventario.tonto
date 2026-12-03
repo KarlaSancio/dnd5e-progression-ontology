@@ -40,26 +40,26 @@ relator RecursoDoPersonagem {
     quantidadeAtual: number
 
     @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Recurso
+    @mediation [0..*] -- [1] (const) Recurso
 }
 
-@material relation Personagem [1..*] -- possuiRecurso -- [1..*] Recurso derivedFrom RecursoDoPersonagem
+@material relation Personagem [0..*] -- possuiRecurso -- [1..*] Recurso derivedFrom RecursoDoPersonagem
 
 relator ProficienciaAdquirida {
     origem: string
 
     @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Proficiencia
+    @mediation [0..*] -- [1] (const) Proficiencia
 }
 
-@material relation Personagem [1..*] -- possuiProficiencia -- [1..*] Proficiencia derivedFrom ProficienciaAdquirida
+@material relation Personagem [0..*] -- possuiProficiencia -- [1..*] Proficiencia derivedFrom ProficienciaAdquirida
 
 relator PosseEquipamento {
     quantidade: number
     equipado: boolean
 
-    @mediation [1..*] -- [1] (const) Personagem
-    @mediation [1..*] -- [1] (const) Equipamento
+    @mediation [0..*] -- [1] (const) Personagem
+    @mediation [0..*] -- [1] (const) Equipamento
 }
 
-@material relation Personagem [1..*] -- possuiEquipamento -- [1..*] Equipamento derivedFrom PosseEquipamento
+@material relation Personagem [0..*] -- possuiEquipamento -- [0..*] Equipamento derivedFrom PosseEquipamento
