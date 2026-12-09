@@ -13,7 +13,7 @@
     "routing": "straight",
     "fontFamily": "sans",
     "fontSize": "medium",
-    "showAttributes": false,
+    "showAttributes": true,
     "showCardinalities": true,
     "showExactlyOne": false,
     "showRelationNames": true,
@@ -35,32 +35,32 @@
   },
   "nodes": {
     "modulo4_eventos::Personagem": {
-      "x": 232,
-      "y": 384
+      "x": 448,
+      "y": 336
     },
     "modulo4_eventos::Recurso": {
-      "x": 416,
-      "y": 552
+      "x": -16,
+      "y": 640
     },
     "modulo4_eventos::EventoProgresso": {
-      "x": 16,
-      "y": 384
+      "x": 8,
+      "y": 392
     },
     "modulo4_eventos::EventoSubidaNivel": {
-      "x": 8,
-      "y": 512
+      "x": -24,
+      "y": 520
     },
     "modulo4_eventos::Descanso": {
-      "x": 472,
-      "y": 256
+      "x": 424,
+      "y": 608
     },
     "modulo4_eventos::DescansoCurto": {
-      "x": 536,
-      "y": 400
+      "x": 264,
+      "y": 576
     },
     "modulo4_eventos::DescansoLongo": {
-      "x": 368,
-      "y": 400
+      "x": 264,
+      "y": 664
     }
   },
   "edges": {}

@@ -13,7 +13,7 @@
     "routing": "straight",
     "fontFamily": "sans",
     "fontSize": "medium",
-    "showAttributes": false,
+    "showAttributes": true,
     "showCardinalities": true,
     "showExactlyOne": false,
     "showRelationNames": true,
@@ -35,40 +35,40 @@
   },
   "nodes": {
     "modulo1_agencia::Pessoa": {
-      "x": 12,
-      "y": 137
+      "x": 560,
+      "y": -200
     },
     "modulo1_agencia::Jogador": {
-      "x": 273,
-      "y": 144
+      "x": 472,
+      "y": -96
     },
     "modulo1_agencia::Mestre": {
-      "x": 273,
-      "y": 12
+      "x": 648,
+      "y": -96
     },
     "modulo1_agencia::Personagem": {
-      "x": 533,
-      "y": 82
+      "x": 545,
+      "y": 21
     },
     "modulo1_agencia::Especie": {
-      "x": 793,
-      "y": 16
+      "x": 328,
+      "y": 88
     },
     "modulo1_agencia::Classe": {
-      "x": 1338,
-      "y": 48
+      "x": 808,
+      "y": 320
     },
     "modulo1_agencia::Subclasse": {
-      "x": 1077,
-      "y": 173
+      "x": 536,
+      "y": 368
     },
     "modulo1_agencia::VinculoClasse": {
-      "x": 1077,
-      "y": 41
+      "x": 744,
+      "y": 88
     },
     "modulo1_agencia::EscolhaSubclasse": {
-      "x": 793,
-      "y": 173
+      "x": 344,
+      "y": 264
     }
   },
   "edges": {}

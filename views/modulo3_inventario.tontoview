@@ -13,7 +13,7 @@
     "routing": "straight",
     "fontFamily": "sans",
     "fontSize": "medium",
-    "showAttributes": false,
+    "showAttributes": true,
     "showCardinalities": true,
     "showExactlyOne": false,
     "showRelationNames": true,
@@ -35,36 +35,36 @@
   },
   "nodes": {
     "modulo3_inventario::Personagem": {
-      "x": 264,
-      "y": 352
+      "x": 248,
+      "y": 400
     },
     "modulo3_inventario::Recurso": {
-      "x": 368,
-      "y": 480
+      "x": 72,
+      "y": 208
     },
     "modulo3_inventario::Proficiencia": {
-      "x": 0,
-      "y": 352
+      "x": -24,
+      "y": 632
     },
     "modulo3_inventario::Moeda": {
-      "x": 520,
-      "y": 456
+      "x": 224,
+      "y": 664
     },
     "modulo3_inventario::Equipamento": {
-      "x": 520,
-      "y": 352
+      "x": 504,
+      "y": 648
     },
     "modulo3_inventario::RecursoDoPersonagem": {
-      "x": 16,
-      "y": 480
-    },
-    "modulo3_inventario::ProficienciaAdquirida": {
-      "x": 88,
+      "x": 424,
       "y": 216
     },
+    "modulo3_inventario::ProficienciaAdquirida": {
+      "x": -24,
+      "y": 408
+    },
     "modulo3_inventario::PosseEquipamento": {
-      "x": 432,
-      "y": 224
+      "x": 504,
+      "y": 424
     }
   },
   "edges": {}
